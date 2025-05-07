@@ -3,11 +3,22 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # Add this line to disable Solid Queue
+  config.solid_queue = false
+  config.solid_cache = false
+  config.solid_cable = false
+
+  # Code loading. Disable dependency reloading.
+  config.enable_dependency_loading = false
+
+  # Eager load code on boot. This eager loads most of Rails and
+  # your application in memory, allowing both threaded web servers
+  # and those relying on copy on write to perform better.
+  # Rake tasks automatically ignore this option for performance.
+  config.eager_load = true
+
   # Code is not reloaded between requests.
   config.enable_reloading = false
-
-  # Eager load code on boot for better performance and memory savings (ignored by Rake tasks).
-  config.eager_load = true
 
   # Full error reports are disabled.
   config.consider_all_requests_local = false
