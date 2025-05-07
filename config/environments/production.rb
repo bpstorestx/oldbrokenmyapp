@@ -58,17 +58,18 @@ Rails.application.configure do
   # config.active_job.queue_name_prefix = "myapp_production"
 
   # Configure the queuing adapter.
-  config.active_job.queue_adapter = :solid_queue
+  # Commenting out Solid Queue and related configurations to avoid database issues
+  # config.active_job.queue_adapter = :solid_queue
 
   # Configure the Solid Cache adapter.
-  config.solid_cache.connects_to = { database: { writing: :primary } }
+  # config.solid_cache.connects_to = { database: { writing: :primary } }
 
   # Configure the Solid Queue adapter.
-  config.solid_queue.connects_to = { database: { writing: :primary } }
+  # config.solid_queue.connects_to = { database: { writing: :primary } }
 
   # Configure the Cable adapter.
-  config.action_cable.adapter = :solid_cable
-  config.solid_cable.connects_to = { database: { writing: :primary } }
+  # config.action_cable.adapter = :solid_cable
+  # config.solid_cable.connects_to = { database: { writing: :primary } }
 
   config.action_mailer.perform_caching = false
 
