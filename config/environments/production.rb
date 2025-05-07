@@ -62,7 +62,8 @@ Rails.application.configure do
 
   # Configure the Solid Cache adapter
   config.cache_store = :solid_cache_store
-  config.solid_cache.connects_to = { database: { writing: :primary, reading: :primary } }
+  config.solid_cache.database = :primary
+  # config.solid_cache.connects_to = { database: { writing: :primary, reading: :primary } }
 
   # Configure the Action Cable adapter
   config.action_cable.adapter = :async
