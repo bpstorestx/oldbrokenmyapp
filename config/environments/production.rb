@@ -54,22 +54,21 @@ Rails.application.configure do
   # config.cache_store = :mem_cache_store
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
-  # config.active_job.queue_adapter     = :resque
   # config.active_job.queue_name_prefix = "myapp_production"
 
-  # Configure the queuing adapter.
-  # Commenting out Solid Queue and related configurations to avoid database issues
-  # config.active_job.queue_adapter = :solid_queue
+  # Configure the Solid Queue adapter for Active Job
+  config.active_job.queue_adapter = :solid_queue
+  config.solid_queue.connects_to = { database: { writing: :primary, reading: :primary } }
 
-  # Configure the Solid Cache adapter.
-  # config.solid_cache.connects_to = { database: { writing: :primary } }
+  # Configure the Solid Cache adapter
+  config.cache_store = :solid_cache_store
+  config.solid_cache.connects_to = { database: { writing: :primary, reading: :primary } }
 
-  # Configure the Solid Queue adapter.
-  # config.solid_queue.connects_to = { database: { writing: :primary } }
-
-  # Configure the Cable adapter.
-  # config.action_cable.adapter = :solid_cable
-  # config.solid_cable.connects_to = { database: { writing: :primary } }
+  # Configure the Action Cable adapter
+  config.action_cable.adapter = :solid_cable
+  config.action_cable.url = [/ws:\/\/*/, /wss:\/\/*/]
+  config.action_cable.allowed_request_origins = [/http:\/\/*/, /https:\/\/*/]
+  config.solid_cable.connects_to = { database: { writing: :primary, reading: :primary } }
 
   config.action_mailer.perform_caching = false
 
