@@ -65,10 +65,9 @@ Rails.application.configure do
   config.solid_cache.connects_to = { database: { writing: :primary, reading: :primary } }
 
   # Configure the Action Cable adapter
-  config.action_cable.adapter = :solid_cable
+  config.action_cable.adapter = :async
   config.action_cable.url = [/ws:\/\/*/, /wss:\/\/*/]
   config.action_cable.allowed_request_origins = [/http:\/\/*/, /https:\/\/*/]
-  config.solid_cable.connects_to = { database: { writing: :primary, reading: :primary } }
 
   config.action_mailer.perform_caching = false
 
